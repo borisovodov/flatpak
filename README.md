@@ -22,16 +22,18 @@ app come from there.
 
 | App | ID |
 |---|---|
-| [Dóru](https://doru.family) — local-first genealogy for the AI era | `org.doru.doru` |
+| [Dóru](https://doru.family) — Genealogy for the AI era | `org.doru.doru` |
 
 ## How it works
 
 The `build.yml` workflow watches the Dóru releases every four hours. When a
-new release appears, it checks out the tag, builds the flatpak on an Ubuntu
-runner (electron-builder with the `org.electronjs.Electron2.BaseApp`
-base, runtime 25.08), imports the bundle into an OSTree repository, signs
-it with the GPG key (secret `FLATPAK_GPG_KEY`), smoke-installs it from the
-built repository, and publishes it to the `pages` branch — served by GitHub
+new release appears, it checks out the tag, fetches the pinned llama-server
+engine (`scripts/fetch-llama.ts`), builds the flatpak on an Ubuntu runner
+(electron-builder with the `org.electronjs.Electron2.BaseApp` base, runtime
+25.08) so the bundle carries Dóru AI's local engine, imports the bundle into
+an OSTree repository, signs it with the GPG key (secret `FLATPAK_GPG_KEY`),
+smoke-installs it from the built repository and verifies `llama-server` is
+inside the bundle, and publishes it to the `pages` branch — served by GitHub
 Pages at the URL above.
 
 The remote is served from GitHub Pages. This is the publisher-level
